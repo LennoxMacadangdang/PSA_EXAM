@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Countries Explorer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <h1>Countries Explorer</h1>
+      <p class="sub">Browse countries, capitals and populations using live data from the World Bank.</p>
+
+      <div id="stats" class="stats is-loading" aria-live="polite">
+        <div class="stat"><span class="stat-value" id="stat-count">0</span><span class="stat-label">Countries shown</span></div>
+        <div class="stat"><span class="stat-value" id="stat-pop">0</span><span class="stat-label">Combined population</span></div>
+        <div class="stat"><span class="stat-value" id="stat-regions">0</span><span class="stat-label">Regions</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="controls" aria-label="Search and filters">
+      <label class="field grow">
+        <span>Search by name or capital</span>
+        <input id="search" type="search" placeholder="e.g. Philippines, Manila" autocomplete="off">
+      </label>
+      <label class="field">
+        <span>Region</span>
+        <select id="region">
+          <option value="all">All regions</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Sort by</span>
+        <select id="sort">
+          <option value="name">Name (A–Z)</option>
+          <option value="population">Population (high to low)</option>
+        </select>
+      </label>
+      <button id="refresh" type="button" class="btn">Refresh</button>
+    </section>
+
+    <p id="count" class="count" aria-live="polite"></p>
+
+    <div id="status" class="status" hidden></div>
+    <ul id="list" class="list"></ul>
+  </main>
+
+  <dialog id="details" aria-labelledby="details-title">
+    <button id="details-close" type="button" class="close" aria-label="Close details">&times;</button>
+    <div id="details-body"></div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
